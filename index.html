@@ -648,6 +648,52 @@ body.drawer-open { overflow: hidden; }
   pointer-events: none;
 }
 
+/* ── HERO SYNAPSE GRAPHIC ── */
+.hero-synapse {
+  position: absolute;
+  top: 40px;
+  right: -40px;
+  width: min(560px, 55vw);
+  height: auto;
+  opacity: 0.55;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  will-change: transform;
+}
+
+.hero-synapse svg { display: block; width: 100%; height: auto; }
+
+.synapse-edges line {
+  stroke: var(--rule);
+  opacity: 0.8;
+}
+
+.synapse-node {
+  fill: var(--sky);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: synapsePulse 3.6s ease-in-out infinite;
+}
+
+.synapse-node.n1, .synapse-node.n4, .synapse-node.n7 { fill: var(--crimson); }
+.synapse-node.n2 { animation-delay: 0.3s; }
+.synapse-node.n3 { animation-delay: 0.6s; fill: var(--crimson); }
+.synapse-node.n4 { animation-delay: 0.9s; }
+.synapse-node.n5 { animation-delay: 1.2s; }
+.synapse-node.n6 { animation-delay: 1.5s; }
+.synapse-node.n7 { animation-delay: 1.8s; }
+.synapse-node.n8 { animation-delay: 2.1s; }
+.synapse-node.n9 { animation-delay: 2.4s; fill: var(--crimson); }
+
+.synapse-pulse-dot {
+  fill: var(--paper);
+  opacity: 0.85;
+}
+
+@keyframes synapsePulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.6); }
+}
+
 .hero-label-bar {
   position: absolute;
   top: 96px; left: 48px;
@@ -870,6 +916,41 @@ body.drawer-open { overflow: hidden; }
   height: 60px;
   background: linear-gradient(to bottom, var(--crimson), transparent);
   animation: scrollPulse 1.5s ease infinite;
+}
+
+/* ── HERO STATS ── */
+.hero-stats {
+  display: flex;
+  border-top: 1px solid var(--rule);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-stat {
+  flex: 1;
+  padding: 32px 48px;
+  border-right: 1px solid var(--rule);
+}
+
+.hero-stat:last-child { border-right: none; }
+
+.hero-stat-num {
+  font-family: var(--display);
+  font-size: 40px;
+  font-style: italic;
+  color: var(--paper);
+  line-height: 1;
+}
+
+.hero-stat-num em { color: var(--crimson); font-style: italic; }
+
+.hero-stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mute-2);
+  margin-top: 10px;
 }
 
 /* ── MARQUEE STRIP ── */
@@ -1923,9 +2004,10 @@ footer {
   .nav-meta-cta { padding: 10px 16px; font-size: 10px; }
   .nav-burger { display: flex; }
   .hero { padding: 100px 28px 60px; }
-  .hero-label-bar, .hero-meta-corner { display: none; }
+  .hero-label-bar, .hero-meta-corner, .hero-synapse { display: none; }
   .hero-bottom-grid { grid-template-columns: 1fr; gap: 40px; }
   .hero-actions { align-items: flex-start; flex-direction: row; }
+  .hero-stat { padding: 24px 28px; }
   section { padding: 100px 28px; }
   .practice-intro, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
   .disciplines, .eng-models, .cap-grid { grid-template-columns: 1fr; }
@@ -1944,6 +2026,9 @@ footer {
   .process-steps { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-stats { flex-direction: column; }
+  .hero-stat { border-right: none !important; border-bottom: 1px solid var(--rule); }
+  .hero-stat:last-child { border-bottom: none; }
 }
 
 /* ── INTERACTIVE CURSOR (overrides body's cursor:none on real clickables) ── */
@@ -1997,6 +2082,8 @@ button:focus-visible {
   }
   body { cursor: auto; }
   .cursor, .cursor-ring { display: none; }
+  .synapse-pulses { display: none; }
+  .hero-synapse { transform: none !important; }
 }
 
 /* ── PRINT ── */
@@ -2153,6 +2240,61 @@ button:focus-visible {
     <div class="hero-grid-lines"></div>
     <div class="hero-crimson-glow"></div>
     <div class="hero-sun-glow"></div>
+
+    <!-- Synapse network: nodes + connections, echoing the "Synapse" brand mark -->
+    <div class="hero-synapse" id="heroSynapse" aria-hidden="true">
+      <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="synapseGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g class="synapse-edges" stroke-width="1" fill="none">
+          <line x1="70" y1="70" x2="230" y2="40"></line>
+          <line x1="230" y1="40" x2="400" y2="90"></line>
+          <line x1="70" y1="70" x2="140" y2="190"></line>
+          <line x1="230" y1="40" x2="300" y2="170"></line>
+          <line x1="400" y1="90" x2="300" y2="170"></line>
+          <line x1="400" y1="90" x2="460" y2="220"></line>
+          <line x1="140" y1="190" x2="300" y2="170"></line>
+          <line x1="300" y1="170" x2="460" y2="220"></line>
+          <line x1="140" y1="190" x2="90" y2="330"></line>
+          <line x1="300" y1="170" x2="260" y2="340"></line>
+          <line x1="460" y1="220" x2="420" y2="380"></line>
+          <line x1="90" y1="330" x2="260" y2="340"></line>
+          <line x1="260" y1="340" x2="420" y2="380"></line>
+        </g>
+
+        <g class="synapse-pulses">
+          <circle r="2.5" class="synapse-pulse-dot">
+            <animateMotion dur="4.5s" repeatCount="indefinite" path="M70,70 L230,40 L400,90"/>
+          </circle>
+          <circle r="2.5" class="synapse-pulse-dot">
+            <animateMotion dur="5.5s" repeatCount="indefinite" begin="1s" path="M140,190 L300,170 L460,220"/>
+          </circle>
+          <circle r="2.5" class="synapse-pulse-dot">
+            <animateMotion dur="5s" repeatCount="indefinite" begin="2s" path="M90,330 L260,340 L420,380"/>
+          </circle>
+        </g>
+
+        <g class="synapse-nodes" filter="url(#synapseGlow)">
+          <circle class="synapse-node n1" cx="70" cy="70" r="4"></circle>
+          <circle class="synapse-node n2" cx="230" cy="40" r="4"></circle>
+          <circle class="synapse-node n3" cx="400" cy="90" r="4"></circle>
+          <circle class="synapse-node n4" cx="140" cy="190" r="4"></circle>
+          <circle class="synapse-node n5" cx="300" cy="170" r="4"></circle>
+          <circle class="synapse-node n6" cx="460" cy="220" r="4"></circle>
+          <circle class="synapse-node n7" cx="90" cy="330" r="4"></circle>
+          <circle class="synapse-node n8" cx="260" cy="340" r="4"></circle>
+          <circle class="synapse-node n9" cx="420" cy="380" r="4"></circle>
+        </g>
+      </svg>
+    </div>
   </div>
 
   <div class="hero-label-bar">
@@ -2195,6 +2337,22 @@ button:focus-visible {
     <div class="scroll-line"></div>
   </div>
 </section>
+
+<!-- TRUST BAR: TODO placeholder figures — replace with real numbers once available -->
+<div class="hero-stats reveal">
+  <div class="hero-stat" data-hover>
+    <div class="hero-stat-num"><em>X+</em></div>
+    <div class="hero-stat-label">Years combined engineering experience</div>
+  </div>
+  <div class="hero-stat" data-hover>
+    <div class="hero-stat-num"><em>X+</em></div>
+    <div class="hero-stat-label">Engagements delivered</div>
+  </div>
+  <div class="hero-stat" data-hover>
+    <div class="hero-stat-num"><em>X</em></div>
+    <div class="hero-stat-label">Industries served</div>
+  </div>
+</div>
 
 <!-- MARQUEE -->
 <div class="marquee-strip">
@@ -2609,6 +2767,22 @@ const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 30);
 }, { passive: true });
+
+// ── HERO SYNAPSE PARALLAX ──
+const heroSynapse = document.getElementById('heroSynapse');
+const heroEl = document.querySelector('.hero');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (heroSynapse && heroEl && !prefersReducedMotion) {
+  heroEl.addEventListener('mousemove', (e) => {
+    const { innerWidth, innerHeight } = window;
+    const dx = (e.clientX / innerWidth - 0.5) * 24;
+    const dy = (e.clientY / innerHeight - 0.5) * 24;
+    heroSynapse.style.transform = `translate(${dx}px, ${dy}px)`;
+  }, { passive: true });
+  heroEl.addEventListener('mouseleave', () => {
+    heroSynapse.style.transform = 'translate(0, 0)';
+  });
+}
 
 // ── MOBILE NAV DRAWER ──
 const navBurger = document.getElementById('navBurger');
