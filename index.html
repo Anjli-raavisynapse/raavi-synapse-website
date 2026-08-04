@@ -1760,6 +1760,79 @@ section {
   color: var(--mute);
 }
 
+/* ── ADVANTAGES ── */
+.advantages {
+  border-top: 1px solid var(--rule);
+}
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 32px;
+}
+
+.adv-card {
+  background: var(--ink);
+  padding: 48px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.4s;
+  cursor: none;
+}
+
+.adv-card:hover { background: var(--ink-90); }
+
+.adv-icon {
+  width: 32px; height: 32px;
+  color: var(--crimson);
+  margin-bottom: 28px;
+}
+
+.adv-title {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--paper);
+  margin-bottom: 14px;
+}
+
+.adv-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--mute-2);
+  line-height: 1.85;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.adv-metric {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-light);
+}
+
+.adv-metric-value {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--paper);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.adv-metric-value em { color: var(--crimson); font-style: italic; }
+
+.adv-metric-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute-2);
+}
+
 /* ── ENGAGEMENT ── */
 .engagement {
   background: var(--paper);
@@ -2290,7 +2363,7 @@ footer {
   .hero-stat { padding: 24px 28px; }
   section { padding: 100px 28px; }
   .practice-intro, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-  .disciplines, .eng-models, .cap-grid, .service-grid, .model-grid { grid-template-columns: 1fr; }
+  .disciplines, .eng-models, .cap-grid, .adv-grid, .service-grid, .model-grid { grid-template-columns: 1fr; }
   .segments { grid-template-columns: 1fr; }
   .segment { padding: 40px 0 !important; border-right: none !important; }
   .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
@@ -2469,6 +2542,13 @@ button:focus-visible {
                 <span class="mega-link-desc">Technical competencies</span>
               </span>
             </a>
+            <a href="#advantages" class="mega-link" data-hover>
+              <span class="mega-link-num">05</span>
+              <span class="mega-link-body">
+                <span class="mega-link-title">Advantages</span>
+                <span class="mega-link-desc">Why teams build with us</span>
+              </span>
+            </a>
           </div>
           <div class="mega-feature">
             <div class="mega-feature-tag">— AI Powerhouse</div>
@@ -2509,6 +2589,7 @@ button:focus-visible {
         <a href="#practice" class="mobile-drawer-link" data-hover>Practice</a>
         <a href="#process" class="mobile-drawer-link" data-hover>Approach</a>
         <a href="#capabilities" class="mobile-drawer-link" data-hover>Capabilities</a>
+        <a href="#advantages" class="mobile-drawer-link" data-hover>Advantages</a>
       </div>
       <div class="mobile-drawer-group">
         <div class="mobile-drawer-label">— Company</div>
@@ -2992,10 +3073,109 @@ button:focus-visible {
   </div>
 </section>
 
+<!-- ADVANTAGES -->
+<section class="advantages" id="advantages">
+  <div class="section-tag reveal">
+    <span class="tag-num">05</span>
+    <span class="tag-line"></span>
+    <span class="tag-text">Our Advantage</span>
+  </div>
+
+  <h2 class="section-title reveal">Why teams build <em>with us.</em></h2>
+
+  <div class="practice-intro reveal">
+    <div></div>
+    <p class="practice-statement">
+      Differentiators that hold up under <em>scrutiny</em> — not slogans, but how every engagement actually runs.
+    </p>
+  </div>
+
+  <div class="adv-grid reveal">
+    <div class="adv-card" data-hover>
+      <div class="adv-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 4 7 18h7l-2 10 12-16h-7l1-8Z"/>
+        </svg>
+      </div>
+      <h3 class="adv-title">Speed to market</h3>
+      <p class="adv-desc">Discovery to first production release measured in weeks — not the quarter-long ramp-up typical of larger agencies.</p>
+      <div class="adv-metric">
+        <div class="adv-metric-value"><em>X</em>-week</div>
+        <div class="adv-metric-label">Time to first release</div>
+      </div>
+    </div>
+    <div class="adv-card" data-hover>
+      <div class="adv-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 9 4 16l7 7"/><path d="M21 9l7 7-7 7"/>
+        </svg>
+      </div>
+      <h3 class="adv-title">Technical excellence</h3>
+      <p class="adv-desc">Senior engineers only — every line reviewed against a standard that assumes years of maintenance ahead.</p>
+      <div class="adv-metric">
+        <div class="adv-metric-value"><em>X+</em></div>
+        <div class="adv-metric-label">Years average engineering experience</div>
+      </div>
+    </div>
+    <div class="adv-card" data-hover>
+      <div class="adv-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M25 13a10 10 0 0 0-18-5"/><path d="M7 6v6h6"/><path d="M7 19a10 10 0 0 0 18 5"/><path d="M25 26v-6h-6"/>
+        </svg>
+      </div>
+      <h3 class="adv-title">Agile delivery</h3>
+      <p class="adv-desc">Short, transparent sprints with working software at the end of each — direction changes cost days, not months.</p>
+      <div class="adv-metric">
+        <div class="adv-metric-value"><em>X</em>-day</div>
+        <div class="adv-metric-label">Sprint cycle length</div>
+      </div>
+    </div>
+    <div class="adv-card" data-hover>
+      <div class="adv-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 8h22a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H14l-6 5v-5H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><path d="M10 14h12M10 18h8"/>
+        </svg>
+      </div>
+      <h3 class="adv-title">Direct engineering access</h3>
+      <p class="adv-desc">You work with the engineers building your system — no account managers relaying context back and forth.</p>
+      <div class="adv-metric">
+        <div class="adv-metric-value">100%</div>
+        <div class="adv-metric-label">Engineer-led communication</div>
+      </div>
+    </div>
+    <div class="adv-card" data-hover>
+      <div class="adv-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 26V17M16 26V10M26 26V4"/>
+        </svg>
+      </div>
+      <h3 class="adv-title">Built to scale</h3>
+      <p class="adv-desc">Architecture reviewed against the load, integrations, and lifespan your business will actually reach.</p>
+      <div class="adv-metric">
+        <div class="adv-metric-value"><em>X</em>%</div>
+        <div class="adv-metric-label">Uptime target</div>
+      </div>
+    </div>
+    <div class="adv-card" data-hover>
+      <div class="adv-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 16s5.5-9 13-9 13 9 13 9-5.5 9-13 9-13-9-13-9Z"/><circle cx="16" cy="16" r="3.5"/>
+        </svg>
+      </div>
+      <h3 class="adv-title">Transparent engagement</h3>
+      <p class="adv-desc">Scope, risk, and progress reported openly at every stage — nothing surfaces for the first time at delivery.</p>
+      <div class="adv-metric">
+        <div class="adv-metric-value">Weekly</div>
+        <div class="adv-metric-label">Progress reporting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CAPABILITIES -->
 <section class="capabilities" id="capabilities">
   <div class="section-tag reveal">
-    <span class="tag-num">05</span>
+    <span class="tag-num">06</span>
     <span class="tag-line"></span>
     <span class="tag-text">Capabilities</span>
   </div>
@@ -3057,7 +3237,7 @@ button:focus-visible {
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="section-tag reveal">
-    <span class="tag-num">06</span>
+    <span class="tag-num">07</span>
     <span class="tag-line"></span>
     <span class="tag-text">About Raavi Synapse</span>
   </div>
@@ -3113,7 +3293,7 @@ button:focus-visible {
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="section-tag reveal">
-    <span class="tag-num">07</span>
+    <span class="tag-num">08</span>
     <span class="tag-line"></span>
     <span class="tag-text">Begin a Conversation</span>
   </div>
@@ -3205,6 +3385,7 @@ button:focus-visible {
         <li><a href="#practice" data-hover>Services</a></li>
         <li><a href="#process" data-hover>Approach</a></li>
         <li><a href="#capabilities" data-hover>Capabilities</a></li>
+        <li><a href="#advantages" data-hover>Advantages</a></li>
       </ul>
     </div>
     <div>
@@ -3348,7 +3529,7 @@ const io = new IntersectionObserver((entries) => {
 reveals.forEach(el => io.observe(el));
 
 // ── STAGGER ──
-['.disciplines', '.segments', '.cap-grid', '.eng-models', '.principles', '.service-grid', '.model-grid'].forEach(sel => {
+['.disciplines', '.segments', '.cap-grid', '.adv-grid', '.eng-models', '.principles', '.service-grid', '.model-grid'].forEach(sel => {
   const el = document.querySelector(sel);
   if (!el) return;
   Array.from(el.children).forEach((c, i) => {
