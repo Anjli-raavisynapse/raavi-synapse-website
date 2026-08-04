@@ -473,6 +473,134 @@ nav.scrolled {
   transform: translateX(4px);
 }
 
+/* ── MOBILE NAV: BURGER + DRAWER ── */
+.nav-burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--rule);
+  flex-direction: column;
+  gap: 5px;
+  z-index: 201;
+}
+
+.nav-burger .burger-line {
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: var(--paper);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.35s;
+}
+
+.nav-burger[aria-expanded="true"] .burger-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-burger[aria-expanded="true"] .burger-line:nth-child(2) { opacity: 0; }
+.nav-burger[aria-expanded="true"] .burger-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-drawer-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,7,12,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 250;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-drawer-scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(400px, 88vw);
+  background: var(--ink-90);
+  border-left: 1px solid var(--rule);
+  z-index: 300;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.mobile-drawer.open { transform: translateX(0); }
+
+.mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 24px 28px 40px;
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+.mobile-drawer-close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--paper);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.mobile-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex: 1;
+}
+
+.mobile-drawer-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-drawer-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 12px;
+}
+
+.mobile-drawer-link {
+  font-family: var(--display);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--paper);
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.mobile-drawer-link:last-child { border-bottom: none; }
+
+.mobile-drawer-cta {
+  margin-top: 32px;
+  justify-content: center;
+}
+
+body.drawer-open { overflow: hidden; }
+
 /* ── HERO ── */
 .hero {
   min-height: 100vh;
@@ -1696,6 +1824,29 @@ footer {
 
 .footer-links a:hover { color: var(--crimson); }
 
+.footer-social {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.footer-social-link {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--mute-2);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.footer-social-link:hover {
+  color: var(--crimson);
+  border-color: var(--crimson);
+}
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -1770,6 +1921,7 @@ footer {
   .nav-links { display: none; }
   .nav-mega { display: none; }
   .nav-meta-cta { padding: 10px 16px; font-size: 10px; }
+  .nav-burger { display: flex; }
   .hero { padding: 100px 28px 60px; }
   .hero-label-bar, .hero-meta-corner { display: none; }
   .hero-bottom-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1958,7 +2110,42 @@ button:focus-visible {
     <span>Engage</span>
     <span class="nav-meta-arrow">→</span>
   </a>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer" data-hover>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+    <span class="burger-line"></span>
+  </button>
 </nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-drawer-scrim" id="mobileDrawerScrim"></div>
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Site navigation" inert>
+  <div class="mobile-drawer-inner">
+    <div class="mobile-drawer-head">
+      <a href="#" class="brand" data-hover>
+        Raavi <span class="brand-italic">Synapse</span><span class="brand-dot"></span>
+      </a>
+      <button class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Close menu" data-hover>×</button>
+    </div>
+    <div class="mobile-drawer-nav" role="navigation" aria-label="Mobile">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">— Practice</div>
+        <a href="#practice" class="mobile-drawer-link" data-hover>Services</a>
+        <a href="#process" class="mobile-drawer-link" data-hover>Approach</a>
+        <a href="#capabilities" class="mobile-drawer-link" data-hover>Capabilities</a>
+      </div>
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">— Company</div>
+        <a href="#about" class="mobile-drawer-link" data-hover>About</a>
+        <a href="#clients" class="mobile-drawer-link" data-hover>Clients</a>
+        <a href="mailto:hello@raavisynapse.com?subject=Enquiry%20from%20Raavi%20Synapse%20website" class="mobile-drawer-link" data-hover>Contact</a>
+      </div>
+    </div>
+    <a href="mailto:hello@raavisynapse.com?subject=Engagement%20Enquiry%20-%20Raavi%20Synapse" class="btn btn-primary mobile-drawer-cta" data-hover>
+      <span>Engage <span class="btn-arrow"></span></span>
+    </a>
+  </div>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -2365,6 +2552,15 @@ button:focus-visible {
       <ul class="footer-links">
         <li><a href="mailto:hello@raavisynapse.com" data-hover>hello@raavisynapse.com</a></li>
       </ul>
+      <!-- TODO: replace with real profile URLs once accounts exist -->
+      <div class="footer-social">
+        <a href="#" class="footer-social-link" aria-label="Raavi Synapse on LinkedIn" target="_blank" rel="noopener" data-hover>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a href="#" class="footer-social-link" aria-label="Raavi Synapse on X" target="_blank" rel="noopener" data-hover>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.75h3.29l-7.19 8.22 8.46 10.28h-6.62l-5.19-6.77-5.93 6.77H1.77l7.69-8.79L1.34 2.75h6.79l4.69 6.19 5.42-6.19zm-1.15 16.6h1.82L7.02 4.63H5.06l12.03 14.72z"/></svg>
+        </a>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
@@ -2413,6 +2609,47 @@ const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 30);
 }, { passive: true });
+
+// ── MOBILE NAV DRAWER ──
+const navBurger = document.getElementById('navBurger');
+const mobileDrawer = document.getElementById('mobileDrawer');
+const mobileDrawerScrim = document.getElementById('mobileDrawerScrim');
+const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+function openDrawer() {
+  mobileDrawer.classList.add('open');
+  mobileDrawerScrim.classList.add('open');
+  mobileDrawer.removeAttribute('inert');
+  navBurger.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('drawer-open');
+  mobileDrawerClose.focus();
+}
+
+function closeDrawer(returnFocus = true) {
+  mobileDrawer.classList.remove('open');
+  mobileDrawerScrim.classList.remove('open');
+  navBurger.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('drawer-open');
+  // Deferred: setting inert synchronously here would suppress the default
+  // action (e.g. hash navigation) of whatever link triggered this close.
+  setTimeout(() => mobileDrawer.setAttribute('inert', ''), 0);
+  if (returnFocus) navBurger.focus();
+}
+
+navBurger.addEventListener('click', () => {
+  mobileDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
+});
+mobileDrawerClose.addEventListener('click', () => closeDrawer());
+mobileDrawerScrim.addEventListener('click', () => closeDrawer());
+mobileDrawer.querySelectorAll('.mobile-drawer-link, .mobile-drawer-cta, .brand').forEach(el => {
+  el.addEventListener('click', () => closeDrawer(false));
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) closeDrawer();
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1100 && mobileDrawer.classList.contains('open')) closeDrawer();
+});
 
 // ── REVEAL ──
 const reveals = document.querySelectorAll('.reveal, .process');
